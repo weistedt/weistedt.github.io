@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Parkering">
 <meta name="theme-color" content="#0a58ca">
 <link rel="apple-touch-icon" href="ikon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
 <style>
@@ -80,20 +81,22 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:5px solid 
 .clock button{width:64px;font-size:30px;padding:0;background:var(--chip);border-radius:50%;height:64px}
 #time{flex:1;font-size:40px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
 #ics{display:block;margin-top:10px;background:var(--blue);color:#fff;font-size:21px;font-weight:700;text-align:center;text-decoration:none;border-radius:14px;padding:16px}
+#remind .bigbtn{display:block;width:100%;margin-top:10px;background:var(--blue);color:#fff;font-size:21px}
+#remind .small{min-height:48px;font-size:17px;background:var(--chip)}
 #done{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:18px;font-weight:700}
 #done button{min-height:48px;font-size:17px;background:var(--chip)}
 #rules{font-size:15px;color:var(--soft);padding:10px 12px 30px;background:var(--page)}
 #rules p{margin:4px 0}
 </style>
 <section id="remind">
-  <div id="setup">
-    <h2><i aria-hidden="true">🔔</i>Påminnelse</h2>
-    <p>Telefonen påminner dig dagen före den 6:e och den 8:e varje månad, på den tid du väljer. Läggs in en gång.</p>
-    <div class="clock"><button id="tminus" aria-label="En timme tidigare">−</button><div id="time">19:00</div><button id="tplus" aria-label="En timme senare">+</button></div>
-    <a id="ics" href="#" target="_blank" rel="noopener">Lägg in påminnelser kl. 19:00</a>
-    <p style="margin-top:8px;font-size:16px;color:var(--soft)">Kalendern öppnas. Tryck på ”Lägg till alla”.</p>
-  </div>
-  <div id="done" hidden><span id="doneTxt">✓ Påminnelser inlagda</span><button id="redo">Ändra</button></div>
+  <h2><i aria-hidden="true">🔔</i>Påminnelser</h2>
+  <p>Telefonen och klockan säger till när bilen behöver flyttas: dagen före förbud, när den stått nästan 6 dygn och när biljetten går ut.</p>
+  <div class="clock"><button id="tminus" aria-label="En timme tidigare">−</button><div id="time">19:00</div><button id="tplus" aria-label="En timme senare">+</button></div>
+  <div id="pushOn" hidden><button id="pushBtn" class="bigbtn">🔔 Slå på påminnelser</button></div>
+  <div id="pushDone" hidden><p id="pushTxt" style="font-weight:700;font-size:19px;margin:10px 0 6px">✓ Påminnelserna är på</p><button id="pushTest" class="small">Skicka en testnotis</button></div>
+  <div id="pushInstall" hidden><p style="font-weight:700;margin:12px 0 6px">Först: lägg appen på hemskärmen</p><ol style="margin:0;padding-left:1.3em;font-size:18px"><li>Tryck på dela-knappen <b>⬆︎</b> längst ner i Safari.</li><li>Välj <b>Lägg till på hemskärmen</b>.</li><li>Öppna <b>Parkering</b> från ikonen och tryck här igen.</li></ol></div>
+  <div id="calFallback" hidden><a id="ics" href="#" target="_blank" rel="noopener">Lägg in påminnelser i kalendern</a><p style="margin-top:8px;font-size:16px;color:var(--soft)">Kalendern öppnas. Tryck på ”Lägg till alla”.</p></div>
+  <p id="pushMsg" style="font-size:17px;margin:8px 0 0"></p>
 </section>
 <style>
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px #0b132055;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-width:820px;margin:0 auto}
@@ -119,13 +122,15 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:5px solid 
 </style>
 <section id="ticket">
   <h2><i aria-hidden="true">🎫</i>Boendebiljett</h2>
-  <p id="tinfo">Tryck när du har köpt en biljett, så håller appen koll på när den går ut.</p>
+  <p id="tinfo">Köpt en biljett? Välj dag och tryck på hur länge den gäller.</p>
+  <div class="clock" style="margin:0 0 10px"><button id="tbMinus" aria-label="En dag tidigare">−</button><div id="tbDay" style="flex:1;text-align:center;font-size:21px;font-weight:700">Köpt i dag</div><button id="tbPlus" aria-label="En dag senare">+</button></div>
+  
   <div id="tbtns">
-    <button data-d="7">7 dygn<small>köpt i dag</small></button>
-    <button data-d="30">30 dygn<small>köpt i dag</small></button>
-    <button data-d="180">180 dygn<small>köpt i dag</small></button>
+    <button data-d="7">7 dygn</button>
+    <button data-d="30">30 dygn</button>
+    <button data-d="180">180 dygn</button>
   </div>
-  <p style="margin:10px 0 0;font-size:16px;color:var(--soft)">Köpt en annan dag? <input type="date" id="tdate" aria-label="Köpdatum"></p>
+
 </section>
 <div id="shade" hidden></div>
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shName">
@@ -169,7 +174,35 @@ const DAYS=['söndag','måndag','tisdag','onsdag','torsdag','fredag','lördag'];
 const MON=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let car=store.get('bil.plats',null), remH=store.get('bil.timme',19), added=store.get('bil.inlagd',null), msg='', msgT=0, tts=null;
+let car=store.get('bil.plats',null), remH=store.get('bil.timme',19), msg='', msgT=0, tts=null;
+
+// Push-notiser
+const WORKER="__WORKER__",VAPID="BJKchNvxY8BE3018Ahg5swJpll61q38ERnqX4fNiTN7wImN8voNYE8jcht9iu0sIAd-zGU2jc6lqVwPW3anaXJ8";
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const canPush='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol=='https:'&&WORKER.startsWith('https');
+let devId=store.get('bil.id',null);if(!devId){devId=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).toLowerCase();store.set('bil.id',devId)}
+let pushOn=store.get('bil.push',false)&&canPush&&Notification.permission=='granted';
+let swReg=null;if(canPush)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
+function pushUI(){
+ $('pushOn').hidden=!(canPush&&!pushOn&&(!isIOS||standalone));
+ $('pushDone').hidden=!pushOn;
+ $('pushInstall').hidden=!(canPush&&isIOS&&!standalone&&!pushOn);
+ $('calFallback').hidden=canPush;
+ $('pushBtn').textContent='🔔 Slå på påminnelser kl. '+String(remH).padStart(2,'0')+':00';
+ $('pushTxt').textContent='✓ Påminnelserna är på – kl. '+String(remH).padStart(2,'0')+':00';
+}
+function u8(b){const p='='.repeat((4-b.length%4)%4),s=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))}
+function stateObj(){const z=car&&zoneById(car.id);return {hour:remH,cat:z?z.cat:null,zone:z?z.name:'',carWhen:z?car.when:null,tkEnd:tk?tkEnd().getTime():null,tkExact:tk?!!tk.exact:false}}
+async function post(path,body){const r=await fetch(WORKER+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.json()}
+async function syncPush(){if(!pushOn)return;try{const reg=swReg||await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(!sub){pushOn=false;store.set('bil.push',false);render();return}await post('/sync',{id:devId,sub:sub.toJSON(),state:stateObj()})}catch(e){}}
+$('pushBtn').onclick=async()=>{const m=$('pushMsg');m.textContent='Ett ögonblick…';
+ try{const perm=await Notification.requestPermission();if(perm!='granted'){m.textContent='Notiser är avstängda. Slå på dem under Inställningar → Notiser → Parkering.';return}
+  const reg=swReg||await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
+  const r=await post('/sync',{id:devId,sub:sub.toJSON(),state:stateObj()});if(!r.ok)throw 0;
+  pushOn=true;store.set('bil.push',true);render();await post('/test',{id:devId});m.textContent='Klart! En testnotis är på väg.';
+ }catch(e){m.textContent='Det gick inte att slå på påminnelserna. Försök igen om en stund.'}};
+$('pushTest').onclick=async()=>{const m=$('pushMsg');try{await syncPush();const r=await post('/test',{id:devId});m.textContent=r.ok?'Testnotisen är skickad.':'Testnotisen gick inte fram.'}catch(e){m.textContent='Testnotisen gick inte fram.'}};
 
 function seNow(){const p=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>+p.find(x=>x.type==t).value;return {d:new Date(g('year'),g('month')-1,g('day')),h:g('hour')%24}}
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)}
@@ -260,7 +293,7 @@ const ICO={ok:'<svg viewBox="0 0 34 34"><path d="M8 18l6 6 12-13" fill="none" st
 function txt(tag,cls,s){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=s;return e}
 function render(){
  const s=statusText(),st=$('status');st.className=s.cls;st.textContent='';
- if(svVoice||tts){const sp=document.createElement('button');sp.id='speak';sp.textContent='🔊 Läs upp';st.appendChild(sp)}
+ if(('speechSynthesis' in window)||tts){const sp=document.createElement('button');sp.id='speak';sp.textContent='🔊 Läs upp';st.appendChild(sp)}
  const ic=document.createElement('div');ic.className='ico';ic.innerHTML=ICO[s.cls]||ICO[''];st.appendChild(ic);
  st.appendChild(txt('div','where',s.where));st.appendChild(txt('div','head',s.head));if(s.next)st.appendChild(txt('div','next',s.next));
  {const l=tkLine();if(l&&l[1])st.appendChild(txt('div','when',l[0]))}
@@ -268,18 +301,14 @@ function render(){
  {const d=seNow().d;$('today').textContent=DAYS[d.getDay()][0].toUpperCase()+DAYS[d.getDay()].slice(1)+' '+d.getDate()+' '+MON[d.getMonth()]}
  const cz=car&&zoneById(car.id),mm=cz&&mustMove(cz,1),h=$('hint');
  h.className=msg?'warn':'';h.textContent=msg||'Vita fält = här får bilen stå';h.hidden=!(msg||mm);$('legend').hidden=!!mm;
- {const l=tkLine();$('tinfo').textContent=l?l[0]:'Tryck när du har köpt en biljett, så håller appen koll på när den går ut.';$('tinfo').className=l&&l[1]?'soon':''}
+ {const l=tkLine();$('tinfo').textContent=l?l[0]:'Köpt en biljett? Välj dag och tryck på hur länge den gäller.';$('tinfo').className=l&&l[1]?'soon':''}
  $('time').textContent=String(remH).padStart(2,'0')+':00';
- $('ics').href=ICS_BASE+String(remH).padStart(2,'0')+'.ics';
- $('ics').textContent='Lägg in påminnelser kl. '+String(remH).padStart(2,'0')+':00';
- $('setup').hidden=!!added;$('done').hidden=!added;
- if(added)$('doneTxt').textContent='✓ Påminnelser inlagda kl. '+String(added).padStart(2,'0')+':00 dagen före den 6:e och 8:e';
+ if($('ics'))$('ics').href=ICS_BASE+String(remH).padStart(2,'0')+'.ics';
+ pushUI();
  draw();
 }
-$('tminus').onclick=()=>{remH=Math.max(8,remH-1);store.set('bil.timme',remH);render()};
-$('tplus').onclick=()=>{remH=Math.min(22,remH+1);store.set('bil.timme',remH);render()};
-$('ics').addEventListener('click',()=>{added=remH;store.set('bil.inlagd',added);setTimeout(render,500)});
-$('redo').onclick=()=>{added=null;store.set('bil.inlagd',null);render()};
+$('tminus').onclick=()=>{remH=Math.max(8,remH-1);store.set('bil.timme',remH);render();syncPush()};
+$('tplus').onclick=()=>{remH=Math.min(22,remH+1);store.set('bil.timme',remH);render();syncPush()};
 document.addEventListener('click',e=>{if(e.target.id=='speak')sayStatus()});
 
 // Boendebiljett
@@ -287,15 +316,19 @@ let tk=store.get('bil.biljett',null);
 function tkEnd(){return tk?new Date(tk.start+tk.days*864e5):null}
 function fmtDT(d,withTime){return DSH[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()].slice(0,3)+(withTime?' kl. '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):'')}
 function tkLine(){if(!tk)return null;const e=tkEnd(),left=(e-Date.now())/864e5;if(left<=0)return ['🎫 Biljetten har gått ut! Köp en ny.',true];if(left<=2)return ['🎫 Biljetten går ut '+fmtDT(e,tk.exact)+'.',true];return ['🎫 Biljetten gäller till '+fmtDT(e,tk.exact)+'.',false]}
-$('tbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tk={start:Date.now(),days:+b.dataset.d,exact:true};store.set('bil.biljett',tk);render();syncPush()});
-$('tdate').addEventListener('change',e=>{const v=e.target.value;if(!v)return;const [y,m,d]=v.split('-').map(Number);const days=tk?tk.days:30;tk={start:new Date(y,m-1,d,12).getTime(),days,exact:false};store.set('bil.biljett',tk);render();syncPush()});
+let tbOff=0;
+function tbLabel(){const d=addDays(seNow().d,-tbOff);$('tbDay').textContent=tbOff==0?'Köpt i dag':tbOff==1?'Köpt i går':'Köpt '+DAYS[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()].slice(0,3)}
+$('tbMinus').onclick=()=>{tbOff=Math.min(180,tbOff+1);tbLabel()};
+$('tbPlus').onclick=()=>{tbOff=Math.max(0,tbOff-1);tbLabel()};
+$('tbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const start=tbOff==0?Date.now():(()=>{const d=addDays(seNow().d,-tbOff);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12).getTime()})();tk={start,days:+b.dataset.d,exact:tbOff==0};store.set('bil.biljett',tk);tbOff=0;tbLabel();render();syncPush()});
+tbLabel();
 // Uppläsning på svenska (telefonens egen röst)
 let svVoice=null;
-function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^sv(-|_|$)/i.test(v.lang));svVoice=vs.find(v=>/alva|klara|premium|enhanced|förbättrad/i.test(v.name))||vs[0]||null;render()}
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^sv(-|_|$)/i.test(v.lang));svVoice=vs.find(v=>/alva|klara|premium|enhanced|förbättrad/i.test(v.name))||vs[0]||null;if(!arguments[0])render()}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function sayStatus(){const s=statusText(),l=tkLine();const text=[s.where.replace('🚗 ','Bilen står på ').replace(' · ',', '),s.head,s.next,l?l[0].replace('🎫 ',''):''].filter(Boolean).join('. ').replace(/kl\. (\d+)–(\d+)/g,'klockan $1 till $2').replace(/\(([^)]*)\)/g,', $1,');
- if(svVoice){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=svVoice;u.lang=svVoice.lang;u.rate=.9;speechSynthesis.speak(u)}else if(tts){tts.speak(text,{language:'sv',rate:0.85}).catch(()=>{})}}
-function syncPush(){}
+ if('speechSynthesis' in window){if(speechSynthesis.speaking)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(!svVoice)pickVoice(true);if(svVoice)u.voice=svVoice;u.lang=svVoice?svVoice.lang:'sv-SE';u.rate=.9;u.volume=1;speechSynthesis.resume();speechSynthesis.speak(u)}else if(tts){tts.speak(text,{language:'sv',rate:0.85}).catch(()=>{})}}
+
 render();
 setInterval(render,5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});

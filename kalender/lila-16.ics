@@ -1,0 +1,1425 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Parkering Soder//SV
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Flytta bilen
+X-WR-TIMEZONE:Europe/Stockholm
+BEGIN:VTIMEZONE
+TZID:Europe/Stockholm
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:parkering-lila-2026-12-17@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20261216T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 17/12 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-01-07@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270106T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 7/1 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-01-14@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270113T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 14/1 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-01-21@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270120T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 21/1 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-01-28@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270127T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 28/1 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-02-04@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270203T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 4/2 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-02-11@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270210T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 11/2 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-02-18@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270217T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 18/2 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-02-25@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270224T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 25/2 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-03-04@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270303T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 4/3 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-03-11@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270310T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 11/3 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-03-18@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270317T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 18/3 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-04-01@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270331T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 1/4 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-04-08@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270407T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 8/4 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-04-15@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270414T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 15/4 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-04-22@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270421T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 22/4 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-04-29@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270428T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 29/4 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-05-13@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270512T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 13/5 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-05-20@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270519T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 20/5 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-05-27@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270526T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 27/5 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-06-03@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270602T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 3/6 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-06-10@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270609T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 10/6 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-06-17@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270616T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 17/6 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-06-24@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270623T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 24/6 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-07-01@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270630T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 1/7 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-07-08@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270707T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 8/7 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-07-15@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270714T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 15/7 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-07-22@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270721T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 22/7 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-07-29@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270728T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 29/7 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-08-05@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270804T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 5/8 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-08-12@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270811T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 12/8 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-08-19@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270818T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 19/8 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-08-26@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270825T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 26/8 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-09-02@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270901T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 2/9 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-09-09@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270908T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 9/9 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-09-16@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270915T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 16/9 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-09-23@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270922T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 23/9 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-09-30@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20270929T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 30/9 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-10-07@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271006T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 7/10 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-10-14@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271013T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 14/10 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-10-21@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271020T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 21/10 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-10-28@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271027T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 28/10 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-11-04@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271103T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 4/11 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-11-11@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271110T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 11/11 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-11-18@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271117T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 18/11 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-11-25@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271124T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 25/11 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-12-02@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271201T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 2/12 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-12-09@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271208T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 9/12 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-12-16@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271215T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 16/12 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-12-23@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271222T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 23/12 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2027-12-30@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20271229T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 30/12 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-01-13@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280112T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 13/1 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-01-20@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280119T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 20/1 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-01-27@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280126T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 27/1 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-02-03@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280202T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 3/2 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-02-10@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280209T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 10/2 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-02-17@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280216T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 17/2 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-02-24@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280223T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 24/2 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-03-02@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280301T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 2/3 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-03-09@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280308T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 9/3 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-03-16@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280315T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 16/3 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-03-23@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280322T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 23/3 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-03-30@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280329T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 30/3 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-04-06@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280405T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 6/4 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-04-20@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280419T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 20/4 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-04-27@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280426T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 27/4 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-05-04@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280503T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 4/5 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-05-11@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280510T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 11/5 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-05-18@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280517T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 18/5 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-06-01@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280531T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 1/6 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-06-08@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280607T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 8/6 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-06-15@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280614T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 15/6 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-06-22@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280621T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 22/6 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-06-29@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280628T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 29/6 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-07-06@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280705T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 6/7 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-07-13@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280712T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 13/7 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-07-20@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280719T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 20/7 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-07-27@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280726T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 27/7 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-08-03@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280802T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 3/8 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-08-10@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280809T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 10/8 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-08-17@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280816T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 17/8 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-08-24@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280823T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 24/8 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-08-31@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280830T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 31/8 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-09-07@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280906T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 7/9 kl. 9–13 är det förbud på de lila f
+ älten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-09-14@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280913T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 14/9 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-09-21@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280920T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 21/9 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-09-28@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20280927T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 28/9 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-10-05@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281004T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 5/10 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-10-12@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281011T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 12/10 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-10-19@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281018T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 19/10 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-10-26@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281025T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 26/10 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-11-02@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281101T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 2/11 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-11-09@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281108T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 9/11 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-11-16@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281115T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 16/11 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-11-23@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281122T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 23/11 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-11-30@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281129T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 30/11 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-12-07@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281206T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 7/12 kl. 9–13 är det förbud på de lila 
+ fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-12-14@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281213T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 14/12 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-12-21@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281220T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 21/12 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:parkering-lila-2028-12-28@weistedt.github.io
+DTSTAMP:20261213T134956Z
+DTSTART;TZID=Europe/Stockholm:20281227T160000
+DURATION:PT15M
+SUMMARY:Står bilen på lila fält? Flytta den!
+DESCRIPTION:I morgon torsdag 28/12 kl. 9–13 är det förbud på de lila
+  fälten: Trozelligatan västra sidan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flytta bilen?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

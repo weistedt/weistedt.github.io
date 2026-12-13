@@ -33,6 +33,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:5px solid 
 #top #today{display:block;font:400 16px/1.2 "Atkinson Hyperlegible",Arial,sans-serif;color:var(--soft);margin-top:4px;letter-spacing:0}
 #status{margin:0;border-radius:0;padding:18px 18px 16px;color:#fff;background:linear-gradient(150deg,#5b6678,#3e4757);box-shadow:0 10px 24px -12px #0b132088;position:relative;overflow:hidden}
 #status::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:#ffffff14;pointer-events:none}
+#status.ok,#status.bad,#status.warn{min-height:196px}
 #status.ok{background:linear-gradient(150deg,#16a352,#0b7a3b)}#status.bad{background:linear-gradient(150deg,#e2304a,#b00d26)}#status.warn{background:linear-gradient(150deg,#c27a0e,#8f5300)}
 #status .ico{float:left;width:56px;height:56px;margin:2px 14px 4px 0;border-radius:50%;background:#fff;display:grid;place-items:center}
 #status .ico svg{width:34px;height:34px}
@@ -54,8 +55,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:5px solid 
 @keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.8);opacity:0}}
 #hint{position:absolute;left:8px;right:8px;top:8px;margin:0;font-size:19px;font-weight:700;padding:8px 12px;border-radius:12px;background:#fde047;color:#111;text-align:center}
 #hint.warn{background:#fff;color:#c8102e;border:3px solid #c8102e}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:2px;padding:0;font-size:18px;background:var(--page)}
-.legend span{display:flex;align-items:center;gap:10px;background:var(--card);padding:10px 12px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0;font-size:18px;background:var(--page)}
+.legend span{display:flex;align-items:center;gap:8px;background:var(--card);padding:10px 12px;white-space:nowrap}
 .sw{flex:none;width:30px;height:18px;border-radius:5px;border:3px solid}
 </style>
 <div id="mapbox">
@@ -63,11 +64,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:5px solid 
   <p id="hint" hidden></p>
 </div>
 <div class="legend" id="legend">
-  <span><i class="sw" style="background:#2563eb88;border-color:#2563eb"></i><b>Blå</b>&nbsp;– förbud den 6:e kl. 9–12</span>
-  <span><i class="sw" style="background:#f9731688;border-color:#f97316"></i><b>Orange</b>&nbsp;– förbud den 8:e kl. 9–12</span>
-  <span><i class="sw" style="background:#16a34a88;border-color:#16a34a"></i><b>Grön</b>&nbsp;– förbud varje måndag</span>
-  <span><i class="sw" style="background:#a855f788;border-color:#a855f7"></i><b>Lila</b>&nbsp;– förbud varje torsdag</span>
-  <span><i class="sw" style="background:repeating-linear-gradient(45deg,#111 0 5px,#fff 5px 10px);border-color:#111"></i><b>Randigt</b>&nbsp;– aldrig parkering</span>
+  <span><i class="sw" style="background:#2563eb88;border-color:#2563eb"></i><b>Blå</b>&nbsp;den 6:e</span>
+  <span><i class="sw" style="background:#f9731688;border-color:#f97316"></i><b>Orange</b>&nbsp;den 8:e</span>
+  <span><i class="sw" style="background:#16a34a88;border-color:#16a34a"></i><b>Grön</b>&nbsp;måndagar</span>
+  <span><i class="sw" style="background:#a855f788;border-color:#a855f7"></i><b>Lila</b>&nbsp;torsdagar</span>
+  <span style="grid-column:1/-1"><i class="sw" style="background:repeating-linear-gradient(45deg,#111 0 5px,#fff 5px 10px);border-color:#111"></i><b>Randigt</b>&nbsp;– aldrig parkering</span>
 </div>
 
 <style>
@@ -123,6 +124,7 @@ const ZONES=[
  {id:'olon',name:'S:t Olofsgatan, norra sidan',cat:'d6',parts:[17,18,19,23]},
  {id:'olos',name:'S:t Olofsgatan, södra sidan',cat:'d8',parts:[21,22]}
 ];
+const DSH=['sön','mån','tis','ons','tor','fre','lör'];
 const DAYS=['söndag','måndag','tisdag','onsdag','torsdag','fredag','lördag'];
 const MON=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
 const $=id=>document.getElementById(id);
@@ -190,15 +192,14 @@ function nearestZone(x,y){let best=null;for(const z of ZONES)for(const part of z
 svg.addEventListener('click',e=>{const q=svgPt(e),z=nearestZone(q.x,q.y);if(z){car={id:z.id,x:Math.round(q.x),y:Math.round(q.y),when:Date.now()};store.set('bil.plats',car);msg='';render();window.scrollTo({top:0,behavior:'smooth'})}else{msg=z===null?'Här får man aldrig parkera. Tryck på ett färgat fält.':'Här får bilen inte stå. Tryck på ett färgat fält.';msgT=Date.now();render();setTimeout(()=>{if(Date.now()-msgT>=3900){msg='';render()}},4000)}});
 
 function statusText(){
- if(!car||!zoneById(car.id))return {cls:'',where:'Välkommen!',head:'Var står bilen?',next:''};
+ if(!car||!zoneById(car.id))return {cls:'',where:'Välkommen!',head:'Var står bilen?',next:'Tryck på kartan där bilen står.',tip:''};
  const z=zoneById(car.id),n=seNow(),tm=addDays(n.d,1),r=RULE[z.cat];
- const where='Bilen står på: '+z.name+' ('+CN[z.cat]+')';
- if(banned(z.cat,n.d)&&n.h<END[z.cat])return {cls:'bad',where,head:'Flytta bilen nu!',next:'Förbud i dag '+r.t+'. Ställ bilen på ett vitt fält.'};
- if(banned(z.cat,tm))return {cls:'bad',where,head:'Flytta bilen i kväll!',next:'I morgon '+r.t+' får bilen inte stå här. Ställ den på ett vitt fält.'};
- const nx=nextBan(z.cat,tm);
- if(WEEKLY[z.cat])return {cls:'warn',where,head:'Bilen kan stå kvar i morgon.',next:'Men här är det förbud varje '+WEEKLY[z.cat]+' '+r.t+', och påminnelserna gäller inte här. Nästa gång: '+fmt(nx)+'. Ställ hellre bilen på en blå eller orange plats.'};
- const days=nx?Math.round((nx-n.d)/864e5):null;
- return {cls:'ok',where,head:'Bilen kan stå kvar i morgon.',next:nx?'Nästa förbud här: '+fmt(nx)+' '+r.t+'.':'',days};
+ const where='🚗 '+z.name+' ('+CN[z.cat]+')',tip='👆 Flyttat bilen? Tryck där den står nu.';
+ if(banned(z.cat,n.d)&&n.h<END[z.cat])return {cls:'bad',where,head:'Flytta bilen nu!',next:'Förbud här i dag '+r.t,tip:'👇 Ställ den på ett vitt fält och tryck där.'};
+ if(banned(z.cat,tm))return {cls:'bad',where,head:'Flytta bilen i kväll!',next:'Förbud här i morgon '+r.t,tip:'👇 Ställ den på ett vitt fält och tryck där.'};
+ const nx=nextBan(z.cat,tm),days=Math.round((nx-n.d)/864e5),dd=DSH[nx.getDay()]+' '+nx.getDate()+' '+MON[nx.getMonth()].slice(0,3);
+ if(WEEKLY[z.cat])return {cls:'warn',where,head:'Förbud varje vecka',next:WEEKLY[z.cat][0].toUpperCase()+WEEKLY[z.cat].slice(1)+'ar '+r.t.replace('kl. ','')+'. Välj hellre blå/orange.',tip};
+ return {cls:'ok',where,head:'Bilen kan stå kvar.',next:'Nästa förbud '+dd+' · om '+days+' dagar',tip};
 }
 const ICO={ok:'<svg viewBox="0 0 34 34"><path d="M8 18l6 6 12-13" fill="none" stroke="#0b7a3b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',bad:'<svg viewBox="0 0 34 34"><path d="M17 7v13" stroke="#c8102e" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="27" r="3" fill="#c8102e"/></svg>',warn:'<svg viewBox="0 0 34 34"><path d="M17 7v13" stroke="#9a5b00" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="27" r="3" fill="#9a5b00"/></svg>','':'<svg viewBox="0 0 34 34"><text x="17" y="25" text-anchor="middle" font-size="24" font-weight="700" font-family="Arial" fill="#4a5568">?</text></svg>'};
 function txt(tag,cls,s){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=s;return e}
@@ -206,11 +207,11 @@ function render(){
  const s=statusText(),st=$('status');st.className=s.cls;st.textContent='';
  if(tts){const sp=document.createElement('button');sp.id='speak';sp.textContent='🔊 Läs upp';st.appendChild(sp)}
  const ic=document.createElement('div');ic.className='ico';ic.innerHTML=ICO[s.cls]||ICO[''];st.appendChild(ic);
- st.appendChild(txt('div','where',s.where));st.appendChild(txt('div','head',s.head));if(s.next)st.appendChild(txt('div','next',s.next));if(s.days!=null)st.appendChild(txt('div','when',s.days<=1?'Gäller nu':'Nästa flytt om '+s.days+' dagar'));
- st.appendChild(txt('div','tip','👆 Tryck på kartan där bilen står, så ser du om den får stå där.'));
+ st.appendChild(txt('div','where',s.where));st.appendChild(txt('div','head',s.head));if(s.next)st.appendChild(txt('div','next',s.next));
+ if(s.tip)st.appendChild(txt('div','tip',s.tip));
  {const d=seNow().d;$('today').textContent=DAYS[d.getDay()][0].toUpperCase()+DAYS[d.getDay()].slice(1)+' '+d.getDate()+' '+MON[d.getMonth()]}
  const cz=car&&zoneById(car.id),mm=cz&&mustMove(cz),h=$('hint');
- h.className=msg?'warn':'';h.textContent=msg||(!car?'👆 Tryck där bilen står':'Vita fält = här får bilen stå. Tryck där du ställer den.');h.hidden=!(msg||!car||mm);$('legend').hidden=!!mm;
+ h.className=msg?'warn':'';h.textContent=msg||'Vita fält = här får bilen stå';h.hidden=!(msg||mm);$('legend').hidden=!!mm;
  $('time').textContent=String(remH).padStart(2,'0')+':00';
  $('ics').href=ICS_BASE+String(remH).padStart(2,'0')+'.ics';
  $('ics').textContent='Lägg in påminnelser kl. '+String(remH).padStart(2,'0')+':00';

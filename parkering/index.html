@@ -91,7 +91,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:5px solid 
 </style>
 <section id="remind">
   <h2><i aria-hidden="true">🔔</i>Påminnelser</h2>
-  <p>Telefonen och klockan säger till när bilen behöver flyttas: dagen före förbud, när den stått nästan 6 dygn och när biljetten går ut.</p>
+  <p id="remIntro"></p>
   <div class="clock"><button id="tminus" aria-label="En timme tidigare">−</button><div id="time">19:00</div><button id="tplus" aria-label="En timme senare">+</button></div>
   <div id="pushOn" hidden><button id="pushBtn" class="bigbtn">🔔 Slå på påminnelser</button></div>
   <div id="pushDone" hidden><p id="pushTxt" style="font-weight:700;font-size:19px;margin:10px 0 6px">✓ Påminnelserna är på</p><button id="pushTest" class="small">Skicka en testnotis</button></div>
@@ -188,6 +188,7 @@ let pushOn=store.get('bil.push',false)&&canPush&&Notification.permission=='grant
 let swReg=null;if(canPush)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
 function pushUI(){
  $('pushOn').hidden=!(canPush&&!pushOn&&(!isIOS||standalone));
+ $('remIntro').textContent=canPush?'Telefonen och klockan säger till när bilen behöver flyttas: dagen före förbud där bilen står, när den stått nästan 6 dygn och när biljetten går ut.':'Kalendern påminner dagen före den 6:e och den 8:e varje månad. Varningar om 6 dygn och biljett visas högst upp i appen.';
  $('pushDone').hidden=!pushOn;
  $('pushInstall').hidden=!(canPush&&isIOS&&!standalone&&!pushOn);
  $('calFallback').hidden=canPush;

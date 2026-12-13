@@ -87,8 +87,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:5px solid 
 </style>
 <section id="remind">
   <div id="setup">
-    <h2><i aria-hidden="true">🔔</i>Påminnelse kvällen innan</h2>
-    <p>Telefonen påminner dig kvällen före den 6:e och den 8:e varje månad. Läggs in en gång – sedan behöver du aldrig göra om det.</p>
+    <h2><i aria-hidden="true">🔔</i>Påminnelse</h2>
+    <p>Telefonen påminner dig dagen före den 6:e och den 8:e varje månad, på den tid du väljer. Läggs in en gång.</p>
     <div class="clock"><button id="tminus" aria-label="En timme tidigare">−</button><div id="time">19:00</div><button id="tplus" aria-label="En timme senare">+</button></div>
     <a id="ics" href="#" target="_blank" rel="noopener">Lägg in påminnelser kl. 19:00</a>
     <p style="margin-top:8px;font-size:16px;color:var(--soft)">Kalendern öppnas. Tryck på ”Lägg till alla”.</p>
@@ -196,7 +196,7 @@ function statusText(){
  const z=zoneById(car.id),n=seNow(),tm=addDays(n.d,1),r=RULE[z.cat];
  const where='🚗 '+z.name+' ('+CN[z.cat]+')',tip='👆 Flyttat bilen? Tryck där den står nu.';
  if(banned(z.cat,n.d)&&n.h<END[z.cat])return {cls:'bad',where,head:'Flytta bilen nu!',next:'Förbud här i dag '+r.t,tip:'👇 Ställ den på ett vitt fält och tryck där.'};
- if(banned(z.cat,tm))return {cls:'bad',where,head:'Flytta bilen i kväll!',next:'Förbud här i morgon '+r.t,tip:'👇 Ställ den på ett vitt fält och tryck där.'};
+ if(banned(z.cat,tm))return {cls:'bad',where,head:'Flytta bilen i dag!',next:'Förbud här i morgon '+r.t,tip:'👇 Ställ den på ett vitt fält och tryck där.'};
  const nx=nextBan(z.cat,tm),days=Math.round((nx-n.d)/864e5),dd=DSH[nx.getDay()]+' '+nx.getDate()+' '+MON[nx.getMonth()].slice(0,3);
  if(WEEKLY[z.cat])return {cls:'warn',where,head:'Förbud varje vecka',next:WEEKLY[z.cat][0].toUpperCase()+WEEKLY[z.cat].slice(1)+'ar '+r.t.replace('kl. ','')+'. Välj hellre blå/orange.',tip};
  return {cls:'ok',where,head:'Bilen kan stå kvar.',next:'Nästa förbud '+dd+' · om '+days+' dagar',tip};
@@ -216,10 +216,10 @@ function render(){
  $('ics').href=ICS_BASE+String(remH).padStart(2,'0')+'.ics';
  $('ics').textContent='Lägg in påminnelser kl. '+String(remH).padStart(2,'0')+':00';
  $('setup').hidden=!!added;$('done').hidden=!added;
- if(added)$('doneTxt').textContent='✓ Påminnelser inlagda kl. '+String(added).padStart(2,'0')+':00 kvällen före den 6:e och 8:e';
+ if(added)$('doneTxt').textContent='✓ Påminnelser inlagda kl. '+String(added).padStart(2,'0')+':00 dagen före den 6:e och 8:e';
  draw();
 }
-$('tminus').onclick=()=>{remH=Math.max(15,remH-1);store.set('bil.timme',remH);render()};
+$('tminus').onclick=()=>{remH=Math.max(8,remH-1);store.set('bil.timme',remH);render()};
 $('tplus').onclick=()=>{remH=Math.min(22,remH+1);store.set('bil.timme',remH);render()};
 $('ics').addEventListener('click',()=>{added=remH;store.set('bil.inlagd',added);setTimeout(render,500)});
 $('redo').onclick=()=>{added=null;store.set('bil.inlagd',null);render()};

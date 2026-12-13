@@ -43,7 +43,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:5px solid 
 #status .head{font:700 31px/1.08 Fraunces,Georgia,serif;margin:2px 0 6px;letter-spacing:-.01em}
 #status .next{font-size:19px}
 #status .tip{clear:both;font-size:18px;font-weight:700;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff44}
-#speak{float:right;min-height:48px;padding:6px 12px;background:#ffffff26;color:#fff;font-size:17px;margin:0 0 6px 8px}
+#speak{position:relative;z-index:3;float:right;min-height:48px;padding:6px 12px;background:#ffffff26;color:#fff;font-size:17px;margin:0 0 6px 8px}
 </style>
 <header id="top"><span class="logo" aria-hidden="true">P</span><h1>Parkering<span id="today"></span></h1></header>
 <div id="status" aria-live="polite"></div>
@@ -123,6 +123,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:5px solid 
 <section id="ticket">
   <h2><i aria-hidden="true">🎫</i>Boendebiljett</h2>
   <p id="tinfo">Köpt en biljett? Välj dag och tryck på hur länge den gäller.</p>
+  <p id="tremind" style="font-size:17px;margin:-4px 0 12px" hidden></p>
   <div class="clock" style="margin:0 0 10px"><button id="tbMinus" aria-label="En dag tidigare">−</button><div id="tbDay" style="flex:1;text-align:center;font-size:21px;font-weight:700">Köpt i dag</div><button id="tbPlus" aria-label="En dag senare">+</button></div>
   
   <div id="tbtns">
@@ -301,6 +302,7 @@ function render(){
  {const d=seNow().d;$('today').textContent=DAYS[d.getDay()][0].toUpperCase()+DAYS[d.getDay()].slice(1)+' '+d.getDate()+' '+MON[d.getMonth()]}
  const cz=car&&zoneById(car.id),mm=cz&&mustMove(cz,1),h=$('hint');
  h.className=msg?'warn':'';h.textContent=msg||'Vita fält = här får bilen stå';h.hidden=!(msg||mm);$('legend').hidden=!!mm;
+ {const r=$('tremind');if(tk&&tkEnd()>Date.now()){const w=new Date(tkEnd().getTime()-2*864e5);r.hidden=false;r.textContent=pushOn?'🔔 Du får en påminnelse '+fmtDT(w<Date.now()?new Date():w,false)+', två dagar innan den går ut.':canPush?'Appen varnar två dagar innan den går ut. Slå på påminnelserna ovan för att få en notis också.':'Appen varnar högst upp två dagar innan den går ut.'}else r.hidden=true}
  {const l=tkLine();$('tinfo').textContent=l?l[0]:'Köpt en biljett? Välj dag och tryck på hur länge den gäller.';$('tinfo').className=l&&l[1]?'soon':''}
  $('time').textContent=String(remH).padStart(2,'0')+':00';
  if($('ics'))$('ics').href=ICS_BASE+String(remH).padStart(2,'0')+'.ics';
@@ -326,7 +328,9 @@ tbLabel();
 let svVoice=null;
 function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^sv(-|_|$)/i.test(v.lang));svVoice=vs.find(v=>/alva|klara|premium|enhanced|förbättrad/i.test(v.name))||vs[0]||null;if(!arguments[0])render()}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function sayStatus(){const s=statusText(),l=tkLine();const text=[s.where.replace('🚗 ','Bilen står på ').replace(' · ',', '),s.head,s.next,l?l[0].replace('🎫 ',''):''].filter(Boolean).join('. ').replace(/kl\. (\d+)–(\d+)/g,'klockan $1 till $2').replace(/\(([^)]*)\)/g,', $1,');
+function sayStatus(){const s=statusText(),l=tkLine();const DF={mån:'måndag',tis:'tisdag',ons:'onsdag',tor:'torsdag',fre:'fredag',lör:'lördag',sön:'söndag'},MF={jan:'januari',feb:'februari',apr:'april',aug:'augusti',sep:'september',okt:'oktober',nov:'november',dec:'december'};
+ const clean=x=>x.replace('🚗 ','Bilen står på ').replace('🎫 ','').replace(/\s*\((blå|orange|grön|lila)\)/,', $1 plats').replace(/\s*\(([^)]*)\)/g,', $1').replace(/\s*·\s*/g,', ').replace(/kl\. (\d+)–(\d+)/g,'klockan $1 till $2').replace(/kl\. (\d+):(\d+)/g,'klockan $1 och $2').replace(/\b(mån|tis|ons|tor|fre|lör|sön) (\d+) (jan|feb|mars|apr|april|maj|juni|juli|aug|sep|okt|nov|dec)\b/g,(m,d,n,mo)=>DF[d]+' den '+n+' '+(MF[mo]||mo)).replace(/[.!\s]+$/,'');
+ const text=[s.where,s.head,s.next,l?l[0]:''].filter(Boolean).map(clean).join('. ')+'.';
  if('speechSynthesis' in window){if(speechSynthesis.speaking)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(!svVoice)pickVoice(true);if(svVoice)u.voice=svVoice;u.lang=svVoice?svVoice.lang:'sv-SE';u.rate=.9;u.volume=1;speechSynthesis.resume();speechSynthesis.speak(u)}else if(tts){tts.speak(text,{language:'sv',rate:0.85}).catch(()=>{})}}
 
 render();

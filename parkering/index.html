@@ -95,6 +95,46 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:5px solid 
   </div>
   <div id="done" hidden><span id="doneTxt">✓ Påminnelser inlagda</span><button id="redo">Ändra</button></div>
 </section>
+<style>
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px #0b132055;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-width:820px;margin:0 auto}
+#sheet .bar{width:44px;height:5px;border-radius:3px;background:#8886;margin:-6px auto 10px}
+#sheet h3{margin:0 0 4px;font:700 25px/1.15 Fraunces,Georgia,serif;display:flex;align-items:center;gap:10px}
+#sheet h3 i{flex:none;width:26px;height:26px;border-radius:7px;border:3px solid}
+#sheet p{margin:4px 0;font-size:19px}
+#sheet .state{font-weight:700}
+#sheet .row{display:flex;gap:8px;margin-top:12px}
+#sheet .row button{flex:1}
+#here{background:var(--blue);color:#fff;font-size:21px}
+#shade{position:fixed;inset:0;background:#0006;z-index:19}
+#ticket{margin:2px 0 0;padding:16px 12px;background:var(--card)}
+#ticket h2{font:700 24px/1.15 Fraunces,Georgia,serif;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+#ticket h2 i{flex:none;width:40px;height:40px;border-radius:12px;background:#bfdbfe;display:grid;place-items:center;font-style:normal;font-size:22px}
+#ticket p{margin:0 0 10px;font-size:18px}
+#tbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#tbtns button{background:var(--chip);font-size:19px;padding:10px 6px}
+#tbtns small{display:block;font-weight:400;font-size:15px}
+#tinfo{font-size:20px;font-weight:700;margin:0 0 10px}
+#tinfo.soon{color:var(--bad)}
+#tdate{font:inherit;font-size:18px;padding:8px;border-radius:10px;border:2px solid #8886;background:var(--bg);color:var(--ink)}
+</style>
+<section id="ticket">
+  <h2><i aria-hidden="true">🎫</i>Boendebiljett</h2>
+  <p id="tinfo">Tryck när du har köpt en biljett, så håller appen koll på när den går ut.</p>
+  <div id="tbtns">
+    <button data-d="7">7 dygn<small>köpt i dag</small></button>
+    <button data-d="30">30 dygn<small>köpt i dag</small></button>
+    <button data-d="180">180 dygn<small>köpt i dag</small></button>
+  </div>
+  <p style="margin:10px 0 0;font-size:16px;color:var(--soft)">Köpt en annan dag? <input type="date" id="tdate" aria-label="Köpdatum"></p>
+</section>
+<div id="shade" hidden></div>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shName">
+  <div class="bar"></div>
+  <h3 id="shName"></h3>
+  <p class="state" id="shState"></p>
+  <p id="shRule"></p>
+  <div class="row"><button id="here">🚗 Bilen står här</button><button id="shClose">Stäng</button></div>
+</div>
 <section id="rules">
   <p>Förbuden gäller inte lördagar, sön- och helgdagar eller dagen före en helgdag. Skyltarna på gatan gäller alltid. Avgift vardagar 08–20, dag före helgdag 08–15. Boendeparkering Söder.</p>
   <p>Källa: Norrköpings kommuns trafikföreskrifter, kontrollerade december 2026. Flygfoto © Lantmäteriet.</p>
@@ -147,7 +187,7 @@ function banned(cat,d){const r=RULE[cat];if(!r||!ruleDay(d))return false;return 
 function nextBan(cat,from){for(let i=0;i<200;i++){const d=addDays(from,i);if(banned(cat,d))return d}return null}
 function fmt(d){return DAYS[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]}
 function zoneById(id){return ZONES.find(z=>z.id==id)}
-function mustMove(z){const n=seNow();return (banned(z.cat,n.d)&&n.h<END[z.cat])||banned(z.cat,addDays(n.d,1))}
+function mustMove(z,self){const n=seNow();if(self&&car&&(Date.now()-car.when)/864e5>=5)return true;return (banned(z.cat,n.d)&&n.h<END[z.cat])||banned(z.cat,addDays(n.d,1))}
 
 const svg=$('map'),NS='http://www.w3.org/2000/svg';
 function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
@@ -155,12 +195,12 @@ function polyOf(i){return GEO.polys.find(p=>p.i===i)}
 function draw(){
  svg.textContent='';
  svg.appendChild(el('image',{href:BG,x:0,y:0,width:1000,height:GEO.H}));
- const cz=car&&zoneById(car.id),free=cz&&mustMove(cz);
+ const cz=car&&zoneById(car.id),free=cz&&mustMove(cz,1);
  if(free)svg.appendChild(el('rect',{width:1000,height:GEO.H,fill:'#000',opacity:.35}));
  for(const p of GEO.polys){if(p.cat!='none')continue;
   svg.appendChild(el('polygon',{points:p.pts.join(' '),fill:'#111',stroke:'#fff','stroke-width':3,'stroke-dasharray':'8 6',opacity:.85}))}
  for(const z of ZONES){
-  const sel=cz&&cz.id==z.id,bad=mustMove(z);
+  const sel=cz&&cz.id==z.id,bad=mustMove(z)||(sel&&mustMove(z,1));
   const g=el('g',{class:'z','data-id':z.id,tabindex:0,role:'button','aria-label':z.name});
   for(const part of z.parts){const p=polyOf(part);if(!p)continue;const pts=p.pts.join(' ');
    let fill=C[z.cat],fo=sel?.85:.55,st=sel?'#fff':C[z.cat],sw=sel?7:4;
@@ -189,29 +229,46 @@ function polyD(x,y,pts){if(inPoly(x,y,pts))return 0;let m=1e9;for(let i=0;i<pts.
 function nearestZone(x,y){let best=null;for(const z of ZONES)for(const part of z.parts){const p=polyOf(part);if(!p)continue;const d=polyD(x,y,p.pts);if(!best||d<best[0])best=[d,z]}
  for(const p of GEO.polys){if(p.cat!='none')continue;const d=polyD(x,y,p.pts);if(d<(best?best[0]:1e9))best=[d,null]}
  return best&&best[0]<=28?best[1]:undefined}
-svg.addEventListener('click',e=>{const q=svgPt(e),z=nearestZone(q.x,q.y);if(z){car={id:z.id,x:Math.round(q.x),y:Math.round(q.y),when:Date.now()};store.set('bil.plats',car);msg='';render();window.scrollTo({top:0,behavior:'smooth'})}else{msg=z===null?'Här får man aldrig parkera. Tryck på ett färgat fält.':'Här får bilen inte stå. Tryck på ett färgat fält.';msgT=Date.now();render();setTimeout(()=>{if(Date.now()-msgT>=3900){msg='';render()}},4000)}});
+let pend=null;
+svg.addEventListener('click',e=>{const q=svgPt(e),z=nearestZone(q.x,q.y);if(z){openSheet(z,q)}else{msg=z===null?'Här får man aldrig parkera.':'Här finns ingen parkering. Tryck på ett färgat fält.';msgT=Date.now();render();setTimeout(()=>{if(Date.now()-msgT>=3900){msg='';render()}},4000)}});
+function zoneState(z){const n=seNow(),r=RULE[z.cat];if(banned(z.cat,n.d)&&n.h<END[z.cat])return ['Förbud här just nu, i dag '+r.t+'.','bad'];if(banned(z.cat,addDays(n.d,1)))return ['Förbud här i morgon '+r.t+'.','bad'];const nx=nextBan(z.cat,addDays(n.d,1));return ['Ledigt i dag och i morgon. Nästa förbud '+DSH[nx.getDay()]+' '+nx.getDate()+' '+MON[nx.getMonth()].slice(0,3)+'.','ok']}
+function openSheet(z,q){pend={z,q};const nm=$('shName');nm.textContent='';const i=document.createElement('i');i.style.background=C[z.cat]+'88';i.style.borderColor=C[z.cat];nm.appendChild(i);nm.appendChild(document.createTextNode(z.name));
+ const [s,c]=zoneState(z);$('shState').textContent=s;$('shState').style.color=c=='bad'?'var(--bad)':'var(--ok)';
+ $('shRule').textContent='Förbud '+(RULE[z.cat].day?'den '+RULE[z.cat].day+':e varje månad':'varje '+WEEKLY[z.cat])+' '+RULE[z.cat].t+'. Högst 6 dygn på samma plats.';
+ const isHere=car&&car.id==z.id;$('here').hidden=false;$('here').textContent=isHere?'🚗 Bilen står redan här':'🚗 Bilen står här';$('here').disabled=isHere;
+ $('sheet').hidden=false;$('shade').hidden=false;$('here').focus()}
+function closeSheet(){$('sheet').hidden=true;$('shade').hidden=true;pend=null}
+$('shClose').onclick=closeSheet;$('shade').onclick=closeSheet;
+$('here').onclick=()=>{if(!pend)return;const {z,q}=pend;car={id:z.id,x:Math.round(q.x),y:Math.round(q.y),when:Date.now()};store.set('bil.plats',car);msg='';closeSheet();render();window.scrollTo({top:0,behavior:'smooth'});syncPush()};
 
 function statusText(){
  if(!car||!zoneById(car.id))return {cls:'',where:'Välkommen!',head:'Var står bilen?',next:'Tryck på kartan där bilen står.',tip:''};
  const z=zoneById(car.id),n=seNow(),tm=addDays(n.d,1),r=RULE[z.cat];
- const where='🚗 '+z.name+' ('+CN[z.cat]+')',tip='👆 Flyttat bilen? Tryck där den står nu.';
- if(banned(z.cat,n.d)&&n.h<END[z.cat])return {cls:'bad',where,head:'Flytta bilen nu!',next:'Förbud här i dag '+r.t,tip:'👇 Ställ den på ett vitt fält och tryck där.'};
- if(banned(z.cat,tm))return {cls:'bad',where,head:'Flytta bilen i dag!',next:'Förbud här i morgon '+r.t,tip:'👇 Ställ den på ett vitt fält och tryck där.'};
- const nx=nextBan(z.cat,tm),days=Math.round((nx-n.d)/864e5),dd=DSH[nx.getDay()]+' '+nx.getDate()+' '+MON[nx.getMonth()].slice(0,3);
+ const age=(Date.now()-car.when)/864e5,dl=new Date(car.when+6*864e5),dls=DSH[dl.getDay()]+' '+dl.getDate()+' '+MON[dl.getMonth()].slice(0,3)+' kl. '+String(dl.getHours()).padStart(2,'0')+':'+String(dl.getMinutes()).padStart(2,'0');
+ const days=Math.floor(age),where='🚗 '+z.name+' ('+CN[z.cat]+') · '+(days<1?'parkerad i dag':days==1?'stått 1 dygn':'stått '+days+' dygn'),tip='👆 Tryck på kartan för att se en annan plats.';
+ const moveTip='👇 Välj ett vitt fält, tryck där och sedan "Bilen står här".';
+ if(age>=6)return {cls:'bad',where,head:'Flytta bilen nu!',next:'Den har stått här mer än 6 dygn.',tip:moveTip};
+ if(banned(z.cat,n.d)&&n.h<END[z.cat])return {cls:'bad',where,head:'Flytta bilen nu!',next:'Förbud här i dag '+r.t,tip:moveTip};
+ if(banned(z.cat,tm))return {cls:'bad',where,head:'Flytta bilen i dag!',next:'Förbud här i morgon '+r.t,tip:moveTip};
+ if(age>=5)return {cls:'bad',where,head:'Flytta bilen i dag!',next:'Max 6 dygn på samma plats – senast '+dls+'.',tip:moveTip};
+ const nx=nextBan(z.cat,tm),nd=Math.round((nx-n.d)/864e5),dd=DSH[nx.getDay()]+' '+nx.getDate()+' '+MON[nx.getMonth()].slice(0,3);
  if(WEEKLY[z.cat])return {cls:'warn',where,head:'Förbud varje vecka',next:WEEKLY[z.cat][0].toUpperCase()+WEEKLY[z.cat].slice(1)+'ar '+r.t.replace('kl. ','')+'. Välj hellre blå/orange.',tip};
- return {cls:'ok',where,head:'Bilen kan stå kvar.',next:'Nästa förbud '+dd+' · om '+days+' dagar',tip};
+ const until=Math.min(nd,6-days);
+ return {cls:'ok',where,head:'Bilen kan stå kvar.',next:until<nd?'Flytta senast '+dls+' (6 dygn).':'Nästa förbud '+dd+' · om '+nd+' dagar',tip};
 }
 const ICO={ok:'<svg viewBox="0 0 34 34"><path d="M8 18l6 6 12-13" fill="none" stroke="#0b7a3b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',bad:'<svg viewBox="0 0 34 34"><path d="M17 7v13" stroke="#c8102e" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="27" r="3" fill="#c8102e"/></svg>',warn:'<svg viewBox="0 0 34 34"><path d="M17 7v13" stroke="#9a5b00" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="27" r="3" fill="#9a5b00"/></svg>','':'<svg viewBox="0 0 34 34"><text x="17" y="25" text-anchor="middle" font-size="24" font-weight="700" font-family="Arial" fill="#4a5568">?</text></svg>'};
 function txt(tag,cls,s){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=s;return e}
 function render(){
  const s=statusText(),st=$('status');st.className=s.cls;st.textContent='';
- if(tts){const sp=document.createElement('button');sp.id='speak';sp.textContent='🔊 Läs upp';st.appendChild(sp)}
+ if(svVoice||tts){const sp=document.createElement('button');sp.id='speak';sp.textContent='🔊 Läs upp';st.appendChild(sp)}
  const ic=document.createElement('div');ic.className='ico';ic.innerHTML=ICO[s.cls]||ICO[''];st.appendChild(ic);
  st.appendChild(txt('div','where',s.where));st.appendChild(txt('div','head',s.head));if(s.next)st.appendChild(txt('div','next',s.next));
+ {const l=tkLine();if(l&&l[1])st.appendChild(txt('div','when',l[0]))}
  if(s.tip)st.appendChild(txt('div','tip',s.tip));
  {const d=seNow().d;$('today').textContent=DAYS[d.getDay()][0].toUpperCase()+DAYS[d.getDay()].slice(1)+' '+d.getDate()+' '+MON[d.getMonth()]}
- const cz=car&&zoneById(car.id),mm=cz&&mustMove(cz),h=$('hint');
+ const cz=car&&zoneById(car.id),mm=cz&&mustMove(cz,1),h=$('hint');
  h.className=msg?'warn':'';h.textContent=msg||'Vita fält = här får bilen stå';h.hidden=!(msg||mm);$('legend').hidden=!!mm;
+ {const l=tkLine();$('tinfo').textContent=l?l[0]:'Tryck när du har köpt en biljett, så håller appen koll på när den går ut.';$('tinfo').className=l&&l[1]?'soon':''}
  $('time').textContent=String(remH).padStart(2,'0')+':00';
  $('ics').href=ICS_BASE+String(remH).padStart(2,'0')+'.ics';
  $('ics').textContent='Lägg in påminnelser kl. '+String(remH).padStart(2,'0')+':00';
@@ -223,7 +280,22 @@ $('tminus').onclick=()=>{remH=Math.max(8,remH-1);store.set('bil.timme',remH);ren
 $('tplus').onclick=()=>{remH=Math.min(22,remH+1);store.set('bil.timme',remH);render()};
 $('ics').addEventListener('click',()=>{added=remH;store.set('bil.inlagd',added);setTimeout(render,500)});
 $('redo').onclick=()=>{added=null;store.set('bil.inlagd',null);render()};
-document.addEventListener('click',async e=>{if(e.target.id!='speak'||!tts)return;const s=statusText();try{await tts.speak([s.where,s.head,s.next].filter(Boolean).join('. '),{language:'sv',rate:0.85})}catch(err){}});
+document.addEventListener('click',e=>{if(e.target.id=='speak')sayStatus()});
+
+// Boendebiljett
+let tk=store.get('bil.biljett',null);
+function tkEnd(){return tk?new Date(tk.start+tk.days*864e5):null}
+function fmtDT(d,withTime){return DSH[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()].slice(0,3)+(withTime?' kl. '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):'')}
+function tkLine(){if(!tk)return null;const e=tkEnd(),left=(e-Date.now())/864e5;if(left<=0)return ['🎫 Biljetten har gått ut! Köp en ny.',true];if(left<=2)return ['🎫 Biljetten går ut '+fmtDT(e,tk.exact)+'.',true];return ['🎫 Biljetten gäller till '+fmtDT(e,tk.exact)+'.',false]}
+$('tbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tk={start:Date.now(),days:+b.dataset.d,exact:true};store.set('bil.biljett',tk);render();syncPush()});
+$('tdate').addEventListener('change',e=>{const v=e.target.value;if(!v)return;const [y,m,d]=v.split('-').map(Number);const days=tk?tk.days:30;tk={start:new Date(y,m-1,d,12).getTime(),days,exact:false};store.set('bil.biljett',tk);render();syncPush()});
+// Uppläsning på svenska (telefonens egen röst)
+let svVoice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^sv(-|_|$)/i.test(v.lang));svVoice=vs.find(v=>/alva|klara|premium|enhanced|förbättrad/i.test(v.name))||vs[0]||null;render()}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function sayStatus(){const s=statusText(),l=tkLine();const text=[s.where.replace('🚗 ','Bilen står på ').replace(' · ',', '),s.head,s.next,l?l[0].replace('🎫 ',''):''].filter(Boolean).join('. ').replace(/kl\. (\d+)–(\d+)/g,'klockan $1 till $2').replace(/\(([^)]*)\)/g,', $1,');
+ if(svVoice){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=svVoice;u.lang=svVoice.lang;u.rate=.9;speechSynthesis.speak(u)}else if(tts){tts.speak(text,{language:'sv',rate:0.85}).catch(()=>{})}}
+function syncPush(){}
 render();
 setInterval(render,5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
